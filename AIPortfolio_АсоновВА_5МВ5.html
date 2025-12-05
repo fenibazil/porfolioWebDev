@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Портфолио — веб‑разработчик / фотограф / керамист</title>
+  <meta name="description" content="Мобильное портфолио: веб‑разработка, фотография и керамика. Mobile‑first, чистый HTML/CSS/JS.">
+  <style>
+    /* MOBILE FIRST STYLES */
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7c3aed;--muted:#94a3b8;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,#071025 0%, #07121a 100%);color:#e6eef8;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    header{position:sticky;top:0;backdrop-filter:blur(6px);background:linear-gradient(180deg, rgba(11,18,32,0.6), rgba(11,18,32,0.35));padding:14px 16px;display:flex;align-items:center;justify-content:space-between;z-index:40}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#2563eb);display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    nav{display:flex;gap:12px;align-items:center}
+    .nav-btn{display:inline-block;padding:8px 10px;border-radius:8px;font-size:15px}
+    /* mobile nav */
+    .hamb{width:44px;height:44px;border-radius:9px;background:var(--glass);display:flex;align-items:center;justify-content:center}
+    .drawer{position:fixed;left:0;right:0;top:64px;background:linear-gradient(180deg, rgba(4,6,10,0.95), rgba(4,6,10,0.98));padding:12px;border-top:1px solid rgba(255,255,255,0.03);display:none;flex-direction:column;gap:8px}
+
+    main{padding:20px}
+    .hero{display:grid;grid-template-columns:1fr;gap:14px;align-items:center}
+    .me{display:flex;gap:12px;align-items:center}
+    .avatar{width:84px;height:84px;border-radius:14px;background:linear-gradient(135deg,#111827,#0b1220);display:flex;align-items:center;justify-content:center;font-weight:700}
+    h1{margin:0;font-size:22px}
+    p.lead{margin:0;color:var(--muted);line-height:1.45}
+
+    .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .skills{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:13px}
+
+    .portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .thumb{height:120px;border-radius:10px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+    .thumb .meta{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,0.45);padding:6px;border-radius:8px;font-size:12px}
+
+    form{display:flex;flex-direction:column;gap:8px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+    button{padding:10px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#2563eb);color:white;font-weight:600}
+
+    footer{margin-top:20px;padding:20px;text-align:center;font-size:13px;color:var(--muted)}
+
+    /* larger screens */
+    @media(min-width:820px){
+      .hero{grid-template-columns:1fr 320px}
+      .portfolio-grid{grid-template-columns:repeat(3,1fr)}
+    }
+
+    /* light theme (toggled via JS) */
+    :root.light{--bg:#f8fafc;--card:#ffffff;--accent:#7c3aed;--muted:#475569;color-scheme:light}
+    :root.light body{color:#0b1220}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">ПФ</div>
+      <div>
+        <div style="font-weight:600">Портфолио</div>
+        <div style="font-size:12px;color:var(--muted)">Веб, фото, керамика — mobile‑first</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <nav class="desktop-nav" style="display:none">
+        <a class="nav-btn" href="#about">Обо мне</a>
+        <a class="nav-btn" href="#work">Портфолио</a>
+        <a class="nav-btn" href="#contacts">Контакты</a>
+      </nav>
+      <div class="hamb" id="hamb" aria-label="menu">☰</div>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer">
+    <a href="#about" class="nav-btn">Обо мне</a>
+    <a href="#work" class="nav-btn">Портфолио</a>
+    <a href="#contacts" class="nav-btn">Контакты</a>
+    <button id="themeToggle" class="nav-btn">Тема</button>
+  </div>
+
+  <main>
+    <section class="hero card">
+      <div>
+        <div class="me">
+          <div class="avatar">Я</div>
+          <div>
+            <h1>Привет — я мультидисциплинарный творец</h1>
+            <p class="lead">Веб‑разработчик, фотограф и керамический мастер. Умею всё одинаково плохо — но стараюсь лучше каждый день. Это моё актуальное портфолио, собранное mobile‑first и с минимальным JS.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Коротко обо мне</h3>
+            <p>Работаю с front‑end стеком, делаю фотосессии для портретов и объектной съемки, а также создаю керамические чашки и небольшие сосуды. Люблю чистые интерфейсы, естественный свет и гладкую глазурь.</p>
+            <div style="margin-top:10px" class="skills">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Фото</span>
+              <span class="chip">Керамика</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Навыки (оценка)</h3>
+            <div>Веб‑разработка <div class="skill" data-val="75" style="height:8px;background:rgba(255,255,255,0.04);border-radius:99px;margin-top:8px"><div class="bar" style="height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#2563eb)"></div></div></div>
+            <div style="margin-top:8px">Фотография <div class="skill" data-val="60" style="height:8px;background:rgba(255,255,255,0.04);border-radius:99px;margin-top:8px"><div class="bar" style="height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#f97316,#f43f5e)"></div></div></div>
+            <div style="margin-top:8px">Керамика <div class="skill" data-val="50" style="height:8px;background:rgba(255,255,255,0.04);border-radius:99px;margin-top:8px"><div class="bar" style="height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#10b981,#06b6d4)"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Контакт / Быстрый профиль</h3>
+        <p style="margin:6px 0">Город: <strong>СПБ</strong></p>
+        <p style="margin:6px 0">Готов к предложениям: <strong>да</strong></p>
+        <p style="margin:6px 0">Email: <strong>feni9214273281@gmail.com</strong></p>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <a class="nav-btn" href="#contacts">Написать</a>
+          <a class="nav-btn" href="#work">Посмотреть работы</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="grid">
+      <div class="card">
+        <h3>Портфолио — выборка</h3>
+        <p class="lead" style="margin-top:6px">Ниже — примеры работ из трёх дисциплин. Нажмите, чтобы открыть лайтбокс.</p>
+        <div class="portfolio-grid" id="gallery">
+          <div class="thumb" tabindex="0" data-src="https://picsum.photos/800/600?random=11" style="background-image:url('https://picsum.photos/400/300?random=11')"><div class="meta">Фото — Портрет</div></div>
+          <div class="thumb" tabindex="0" data-src="https://picsum.photos/800/600?random=12" style="background-image:url('https://picsum.photos/400/300?random=12')"><div class="meta">Фото — Предмет</div></div>
+          <div class="thumb" tabindex="0" data-src="https://picsum.photos/800/600?random=21" style="background-image:url('https://picsum.photos/400/300?random=21')"><div class="meta">Веб — Дизайн</div></div>
+          <div class="thumb" tabindex="0" data-src="https://picsum.photos/800/600?random=22" style="background-image:url('https://picsum.photos/400/300?random=22')"><div class="meta">Керамика — Чашка</div></div>
+          <div class="thumb" tabindex="0" data-src="https://picsum.photos/800/600?random=31" style="background-image:url('https://picsum.photos/400/300?random=31')"><div class="meta">Керамика — Сосуд</div></div>
+          <div class="thumb" tabindex="0" data-src="https://picsum.photos/800/600?random=32" style="background-image:url('https://picsum.photos/400/300?random=32')"><div class="meta">Веб — Интерфейс</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Описание проектов</h3>
+        <p><strong>Веб‑проект</strong> — адаптивный лендинг, focus на скорость и простоту. Я делал верстку и базовую JS‑логіку (интерактивность, валидация, лайтбокс).</p>
+        <p><strong>Фотосессии</strong> — минималистичные портреты, работа с естественным светом, ретушь базовая.</p>
+        <p><strong>Керамика</strong> — формы для ежедневной посуды, глазури: матовая и шелковистая.</p>
+      </div>
+    </section>
+
+    <section id="contacts" class="grid" style="margin-top:12px">
+      <div class="card">
+        <h3>Связаться</h3>
+        <form id="contactForm">
+          <input type="text" id="name" placeholder="Имя" required>
+          <input type="email" id="email" placeholder="Email" required>
+          <textarea id="msg" rows="4" placeholder="Сообщение" required></textarea>
+          <button type="submit">Отправить</button>
+          <div id="formMsg" style="font-size:13px;color:var(--muted);margin-top:8px"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Дополнительно</h3>
+        <p>Если вы дизайнер — интересуют коллаборации. Если вы заказчик фотосессии — напишите требования. Если вы представитель галереи — давайте пить чай и обсуждать керамику.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>Сделано с помощью нейросети: <strong>ChatGPT (GPT-5 Thinking mini)</strong> — время генерации: <strong>6 минут</strong>.</div>
+      <div style="margin-top:8px">JS: мобильное меню, переключение темы, лайтбокс галереи, анимация полос прогресса, валидация формы (симуляция отправки).</div>
+      <div style="margin-top:8px;color:var(--muted)">Mobile‑first • Современная верстка • Можете править HTML прямо в редакторе</div>
+    </footer>
+  </main>
+
+  <!-- Lightbox modal -->
+  <div id="lightbox" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.8);z-index:80">
+    <img id="lbImg" src="" style="max-width:96%;max-height:86%;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.6)">
+  </div>
+
+  <script>
+    // Minimal JS features (mobile-first)
+    (function(){
+      const hamb = document.getElementById('hamb');
+      const drawer = document.getElementById('drawer');
+      hamb.addEventListener('click',()=>{ drawer.style.display = drawer.style.display==='flex'? 'none':'flex'; });
+
+      // Theme toggle
+      const themeToggle = document.getElementById('themeToggle');
+      themeToggle.addEventListener('click',()=>{
+        document.documentElement.classList.toggle('light');
+        localStorage.setItem('theme', document.documentElement.classList.contains('light')? 'light':'dark');
+      });
+      // Restore theme
+      if(localStorage.getItem('theme')==='light') document.documentElement.classList.add('light');
+
+      // Gallery lightbox
+      const thumbs = document.querySelectorAll('.thumb');
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      thumbs.forEach(t=>{
+        t.addEventListener('click', ()=> openLB(t.dataset.src));
+        t.addEventListener('keypress', (e)=>{ if(e.key==='Enter') openLB(t.dataset.src); });
+      });
+      function openLB(src){ lbImg.src = src; lightbox.style.display='flex'; }
+      lightbox.addEventListener('click', ()=>{ lightbox.style.display='none'; lbImg.src=''; });
+
+      // Progress bars animation on scroll / intersection
+      const skills = document.querySelectorAll('.skill');
+      const io = new IntersectionObserver(entries=>{
+        entries.forEach(ent=>{
+          if(ent.isIntersecting){
+            const val = ent.target.dataset.val;
+            const bar = ent.target.querySelector('.bar');
+            bar.style.width = val + '%';
+          }
+        });
+      },{threshold:0.25});
+      skills.forEach(s=>io.observe(s));
+
+      // Contact form validation + fake send
+      const form = document.getElementById('contactForm');
+      const formMsg = document.getElementById('formMsg');
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const msg = document.getElementById('msg').value.trim();
+        if(!name || !email || !msg){ formMsg.textContent = 'Пожалуйста, заполните все поля.'; return; }
+        if(!/^\S+@\S+\.\S+$/.test(email)){ formMsg.textContent = 'Введите корректный email.'; return; }
+        // simulate send
+        formMsg.textContent = 'Отправка...';
+        setTimeout(()=>{ formMsg.textContent = 'Сообщение успешно (симуляция). Спасибо!'; form.reset(); }, 900);
+      });
+
+      // Accessibility: close drawer when clicking outside
+      document.addEventListener('click', (e)=>{
+        if(!drawer.contains(e.target) && !hamb.contains(e.target)) drawer.style.display='none';
+      });
+
+    })();
+  </script>
+</body>
+</html>
